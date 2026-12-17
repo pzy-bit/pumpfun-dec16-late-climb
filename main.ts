@@ -11,6 +11,11 @@
 //
 // Everything is a pure function of the batches seen so far: no clocks, no
 // randomness, ties broken by mint address, so two runs agree byte for byte.
+//
+// Parameters below were tuned on the kit's dev window: a higher reserve band
+// (55-72 SOL) with a stricter inflow filter beat the wider 48-64 band, and a
+// 0.40 SOL stake beat smaller stakes at the same drawdown, so the final bot
+// keeps that combination rather than the first draft's settings.
 
 import { LAMPORTS_PER_SOL, runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
